@@ -15,7 +15,7 @@ Open your `game.project` file and in the dependencies field under project add:
 >https://github.com/osov/defold-app-metrica/archive/master.zip
 ### 2. Get API KEY
 Create an app and get API Key
-[AppMetrica](https://appmetrica.yandex.ru/docs/mobile-sdk-dg/android/about/android-initialize.html)
+[AppMetrica](https://appmetrica.yandex.com/docs/en/sdk/android/analytics/quick-start)
 
 ### 3. Call AppMetrica Method
 

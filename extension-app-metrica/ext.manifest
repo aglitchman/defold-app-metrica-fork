@@ -3,7 +3,7 @@ name: "AppMetricaExt"
 platforms:
     android:
         context:
-            aaptExtraPackages: ['com.yandex.android.mobmetricalib']
+            aaptExtraPackages: ['io.appmetrica.analytics']
     arm64-ios:
         context:
             linkFlags:  ["-ObjC"]

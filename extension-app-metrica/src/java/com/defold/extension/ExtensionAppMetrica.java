@@ -17,15 +17,15 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONException;
 
-import com.yandex.metrica.YandexMetrica;
-import com.yandex.metrica.YandexMetricaConfig;
+import io.appmetrica.analytics.AppMetrica;
+import io.appmetrica.analytics.AppMetricaConfig;
 
 import java.math.BigDecimal;
 import java.util.Currency;
 import java.util.HashMap;
 import java.util.Map;
-import com.yandex.metrica.AdRevenue;
-import com.yandex.metrica.AdType;
+import io.appmetrica.analytics.AdRevenue;
+import io.appmetrica.analytics.AdType;
 
 public class ExtensionAppMetrica {
 
@@ -47,26 +47,26 @@ public class ExtensionAppMetrica {
       @Override
       public void run() {
         Log.d(TAG, "initialize");
-        YandexMetricaConfig config = YandexMetricaConfig.newConfigBuilder(key).build();
-				// Initializing the AppMetrica SDK.
-				YandexMetrica.activate(activity.getApplicationContext(), config);
-				// Automatic tracking of user activity.
-				YandexMetrica.enableActivityAutoTracking(activity.getApplication());
+        AppMetricaConfig config = AppMetricaConfig.newConfigBuilder(key).build();
+        // Initializing the AppMetrica SDK.
+        AppMetrica.activate(activity.getApplicationContext(), config);
+        // Automatic tracking of user activity.
+        AppMetrica.enableActivityAutoTracking(activity.getApplication());
         sendSimpleMessage(MSG_TYPE_NONE, "init", key);
       }
     });
   }
 
   public void ReportEvent(final String event, final String eventParameters) {
-  	activity.runOnUiThread(new Runnable() {
+    activity.runOnUiThread(new Runnable() {
       @Override
       public void run() {
         Log.d(TAG, "ReportEvent:"+event);
         Log.d(TAG, "eventParameters:"+eventParameters);
         if (eventParameters.equals(""))
-        	YandexMetrica.reportEvent(event);
+          AppMetrica.reportEvent(event);
         else
-        	YandexMetrica.reportEvent(event, eventParameters);
+          AppMetrica.reportEvent(event, eventParameters);
       }
     });
   }
@@ -91,7 +91,7 @@ public class ExtensionAppMetrica {
         //передать значение из поля precision из объекта impressionData
          .withPrecision(precision)
          .build();
-        YandexMetrica.reportAdRevenue(adRevenue);
+        AppMetrica.reportAdRevenue(adRevenue);
         Log.d(TAG, "sendRevenue:"+money+"/"+network_name+"/"+ad_unit_id+"/"+precision+"/"+ad_type+"-"+_ad_type);
     }
 
