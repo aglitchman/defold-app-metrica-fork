@@ -3,5 +3,5 @@ repositories {
 }
 
 dependencies {
-    implementation 'io.appmetrica.analytics:analytics:8.3.2'
+    implementation 'io.appmetrica.analytics:analytics:8.5.1'
 }

@@ -11,3 +11,6 @@ builtins
 /.idea/
 /debug.keystore
 /debug.keystore.pass.txt
+/.cache/
+/bundles/
+/local.project
